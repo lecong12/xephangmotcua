@@ -223,3 +223,46 @@ footer{padding:22px 36px;color:#8293a7;font-size:10px}
   .counter-card{padding:8px}
   .counter-actions button{font-size:7px}
 }
+
+
+/* Fixed navigation and section header: keep both visible while page content scrolls */
+@media(min-width:761px){
+  .sidebar{
+    position:sticky;
+    top:0;
+    align-self:flex-start;
+    height:100vh;
+    min-height:100vh;
+    z-index:60;
+    overflow-y:auto;
+  }
+  .main{min-width:0}
+  .main>header{
+    position:sticky;
+    top:0;
+    z-index:50;
+  }
+}
+@media(max-width:760px){
+  :root{--mobile-nav-height:126px}
+  .app{display:block}
+  .sidebar{
+    position:sticky!important;
+    top:0!important;
+    z-index:100!important;
+    width:100%;
+    box-shadow:0 5px 18px #09294a26;
+    background:linear-gradient(180deg,#123c70 0%,#0c2c52 100%);
+  }
+  .main>header{
+    position:sticky!important;
+    top:var(--mobile-nav-height)!important;
+    z-index:90!important;
+    background:#fffffffa;
+    box-shadow:0 4px 14px #183b5b10;
+  }
+  .notice,.content,footer{position:relative;z-index:1}
+}
+@media(max-width:460px){
+  :root{--mobile-nav-height:126px}
+}
