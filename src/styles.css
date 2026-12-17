@@ -155,3 +155,38 @@ footer{padding:22px 36px;color:#8293a7;font-size:10px}
   .ticket-number strong{font-size:38px}
   .panel{padding:13px}
 }
+
+
+/* Vé điện tử được ưu tiên nổi trên các thành phần khác, nhưng không tràn màn hình */
+.ticket-panel{
+  position:sticky!important;
+  top:124px!important;
+  z-index:30!important;
+  align-self:start;
+  min-width:0;
+  width:100%;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.ticket-panel .ticket-number,
+.ticket-panel .ticket-info,
+.ticket-panel .wait-note{min-width:0;max-width:100%}
+.ticket-panel .ticket-info span,
+.ticket-panel .ticket-info b{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:760px){
+  .citizen-grid{grid-template-columns:minmax(0,1fr)}
+  .ticket-panel{
+    position:sticky!important;
+    top:10px!important;
+    z-index:30!important;
+    width:100%;
+    max-width:100%;
+  }
+  .ticket-panel .ticket-number{padding:18px 12px;overflow:hidden}
+  .ticket-panel .ticket-number strong{font-size:clamp(38px,13vw,50px)}
+  .ticket-panel .ticket-info{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+}
+@media(max-width:360px){
+  .ticket-panel .ticket-info{grid-template-columns:minmax(0,1fr)}
+  .ticket-panel .ticket-info b{text-align:left}
+}
