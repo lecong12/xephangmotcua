@@ -12,7 +12,8 @@
     {
       "binding": "DB",
       "database_name": "xephangmotcua",
-      "database_id": "de06d1f2-9c42-4539-8cdf-f16e9789795e"
+      "database_id": "de06d1f2-9c42-4539-8cdf-f16e9789795e",
+      "migrations_dir": "migrations"
     }
   ]
 }
