@@ -1,8 +1,3 @@
-export interface Env {
-  DB: D1Database;
-  ASSETS: Fetcher;
-}
-
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
     status,
@@ -11,16 +6,16 @@ const json = (data: unknown, status = 200) =>
 
 const now = () => new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Ho_Chi_Minh" });
 
-async function state(db: D1Database) {
+async function state(db) {
   const [tickets, meta] = await Promise.all([
     db.prepare("SELECT number, name, phone, service, counter, status, created FROM tickets ORDER BY number").all(),
-    db.prepare("SELECT next_number FROM queue_meta WHERE id = 1").first<{ next_number: number }>(),
+    db.prepare("SELECT next_number FROM queue_meta WHERE id = 1").first(),
   ]);
   return { tickets: tickets.results, nextNumber: meta?.next_number ?? 1 };
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/")) {
       if (request.method === "GET" && url.pathname === "/api/state") {
@@ -30,7 +25,7 @@ export default {
 
       if (request.method === "POST" && url.pathname === "/api/tickets") {
         try {
-          const body = await request.json() as { name?: string; phone?: string; service?: string; counter?: number };
+          const body = await request.json();
           if (!body.name?.trim() || !body.service?.trim() || !Number.isInteger(body.counter) || Number(body.counter) < 1 || Number(body.counter) > 15) {
             return json({ error: "Thông tin lấy số chưa hợp lệ." }, 400);
           }
