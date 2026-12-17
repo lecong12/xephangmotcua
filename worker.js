@@ -1,4 +1,4 @@
-const json = (data: unknown, status = 200) =>
+const json = (data, status = 200) =>
   new Response(JSON.stringify(data), {
     status,
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
@@ -46,7 +46,7 @@ export default {
       const finishMatch = url.pathname.match(/^\/api\/counters\/(\d+)\/finish$/);
       const skipMatch = url.pathname.match(/^\/api\/counters\/(\d+)\/skip$/);
       if (request.method === "POST" && (callMatch || finishMatch || skipMatch)) {
-        const counter = Number((callMatch || finishMatch || skipMatch)![1]);
+        const counter = Number((callMatch || finishMatch || skipMatch)[1]);
         if (counter < 1 || counter > 15) return json({ error: "Quầy không hợp lệ." }, 400);
         const stamp = now();
         try {
